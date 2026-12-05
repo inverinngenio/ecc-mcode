@@ -81,6 +81,15 @@ python3 tools/doctor.py
 Debe salir `0 errores, 0 avisos`. Si algo no cuadra, el doctor dice qué y
 dónde.
 
+## Probarlo
+
+Hay una guía completa con seis comprobaciones, qué pegar en el chat y qué
+tiene que pasar en cada una:
+
+- [`PROBAR.md`](PROBAR.md) — la guía, para leer.
+- `./probar.sh` — el diagnóstico automático, que además imprime la guía en la
+  terminal. No modifica nada.
+
 ## El primer día
 
 - **Habla normal.** Pide lo que necesites y el agente carga la skill

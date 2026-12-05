@@ -51,32 +51,68 @@ except ImportError:  # pragma: no cover
 
 
 class Report:
+    """Informe agrupado por seccion.
+
+    Cada seccion (MiniMax Code, ZCode, Catalogo) imprime sus propios
+    mensajes bajo su encabezado. Asi el que lee la salida sabe que fallo
+    pertenece a que sin tener que leerlo todo entero.
+    """
+
     def __init__(self):
-        self.errors: list[str] = []
-        self.warnings: list[str] = []
-        self.notes: list[str] = []
+        self.sections: list[dict] = []
+        self._current: dict | None = None
+
+    def section(self, title: str):
+        """Abre una seccion. Los mensajes siguientes van a ella."""
+        self._current = {"title": title, "errors": [], "warnings": [], "notes": []}
+        self.sections.append(self._current)
+
+    def _bucket(self, kind: str) -> list[str]:
+        if self._current is None:
+            self.section("General")
+        return self._current[kind]
+
+    @property
+    def errors(self) -> list[str]:
+        """Todos los errores, de todas las secciones."""
+        return [m for s in self.sections for m in s["errors"]]
+
+    @property
+    def warnings(self) -> list[str]:
+        """Todos los avisos, de todas las secciones."""
+        return [m for s in self.sections for m in s["warnings"]]
 
     def error(self, msg):
-        self.errors.append(msg)
+        self._bucket("errors").append(msg)
 
     def warn(self, msg):
-        self.warnings.append(msg)
+        self._bucket("warnings").append(msg)
 
     def note(self, msg):
-        self.notes.append(msg)
+        self._bucket("notes").append(msg)
 
     def print(self):
-        for label, items, mark in (
-            ("ERROR", self.errors, "x"),
-            ("AVISO", self.warnings, "!"),
-            ("nota", self.notes, "-"),
-        ):
-            for item in items:
-                print(f"  {mark} {label}: {item}")
-        if not self.errors and not self.warnings:
+        total_errors = 0
+        total_warnings = 0
+        for sec in self.sections:
+            if not (sec["errors"] or sec["warnings"] or sec["notes"]):
+                continue
+            print(f"═══ {sec['title']} ═══")
+            for label, items, mark in (
+                ("ERROR", sec["errors"], "x"),
+                ("AVISO", sec["warnings"], "!"),
+                ("nota", sec["notes"], "-"),
+            ):
+                for item in items:
+                    print(f"  {mark} {label}: {item}")
+            total_errors += len(sec["errors"])
+            total_warnings += len(sec["warnings"])
+            print()
+
+        if total_errors == 0 and total_warnings == 0:
             print("  ok  todo en orden")
-        print()
-        print(f"  {len(self.errors)} errores, {len(self.warnings)} avisos")
+            print()
+        print(f"  {total_errors} errores, {total_warnings} avisos")
 
 
 def frontmatter_of(path: Path) -> tuple[str, str]:
@@ -264,13 +300,24 @@ def main():
     here = Path(__file__).resolve().parent.parent
     rep = Report()
 
-    print("═══ MiniMax Code ═══")
-    check_mcode(Path(args.mcode).expanduser() if args.mcode else Path.home() / ".minimax", rep)
+    # Una app que no esta instalada en este equipo no es un error: es una
+    # nota. Solo es error si el usuario la pidio explicitamente (--mcode /
+    # --zcode), porque entonces si espera encontrarla.
+    mcode_dir = Path(args.mcode).expanduser() if args.mcode else Path.home() / ".minimax"
+    zcode_dir = Path(args.zcode).expanduser() if args.zcode else Path.home() / ".zcode"
 
-    print("═══ ZCode ═══")
-    check_zcode(Path(args.zcode).expanduser() if args.zcode else Path.home() / ".zcode", rep)
+    rep.section("MiniMax Code")
+    if not mcode_dir.is_dir():
+        rep.note(f"no instalado en este equipo ({mcode_dir})")
+    else:
+        check_mcode(mcode_dir, rep)
 
-    print("═══ Catalogo ═══")
+    rep.section("ZCode")
+    if not zcode_dir.is_dir():
+        rep.note(f"no instalado en este equipo ({zcode_dir})")
+    else:
+        check_zcode(zcode_dir, rep)
+    rep.section("Catalogo")
     from paths import load  # noqa: PLC0415
 
     data = load(Path(args.paths) if args.paths else None)

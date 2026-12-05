@@ -71,6 +71,20 @@ if [ ! -d "$CATALOG/mcode" ] && [ ! -d "$CATALOG/zcode" ]; then
   exit 2
 fi
 
+# Precondiciones. Sin esto, un python3 que no esta en el PATH falla a mitad
+# de la instalacion y con un mensaje que no dice nada util.
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ERROR: no se encuentra python3 en el PATH." >&2
+  echo "  El instalador lo necesita. En macOS: xcode-select --install" >&2
+  exit 1
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "AVISO: no se encuentra node en el PATH." >&2
+  echo "  El catalogo se instala igual, pero los hooks no podran ejecutarse." >&2
+  echo "  MiniMax Code y ZCode ya lo traen consigo, asi que esto es raro." >&2
+  echo
+fi
+
 echo "════════════════════════════════════════════════════════════"
 echo " ECC -> MiniMax Code / ZCode"
 echo "════════════════════════════════════════════════════════════"

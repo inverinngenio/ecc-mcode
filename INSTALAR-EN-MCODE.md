@@ -46,6 +46,17 @@ El resultado esperado es:
 **Reinicia la aplicación** al final: las apps leen el catálogo al arrancar, así
 que hasta que no reinicies no verás las skills nuevas.
 
+## Y ahora, probarlo
+
+```bash
+~/ecc-mcode/probar.sh
+```
+
+Comprueba la instalación, mide el catálogo, ejecuta los hooks con un payload
+de prueba e imprime la guía de pruebas. La versión completa, con qué pegar en
+el chat y qué tiene que pasar en cada caso, está en
+[`PROBAR.md`](PROBAR.md).
+
 ## Si prefieres la terminal
 
 Sin agente de por medio, en una terminal:
