@@ -54,9 +54,14 @@ if [ "$DO_MCODE" = "0" ] && [ "$DO_ZCODE" = "0" ]; then
   [ -d "$MCODE_DIR" ] && DO_MCODE=1
   [ -d "$ZCODE_DIR" ] && DO_ZCODE=1
   if [ "$DO_MCODE" = "0" ] && [ "$DO_ZCODE" = "0" ]; then
-    echo "No encuentro ni $MCODE_DIR ni $ZCODE_DIR."
-    echo "Usa --mcode o --zcode para indicar donde instalar."
-    exit 1
+    # No hay ninguna app instalada todavia. Se instala en las dos: es lo que
+    # promete el comando sin argumentos, y una app que se instale despues
+    # recogera el catalogo sin trabajo extra.
+    DO_MCODE=1
+    DO_ZCODE=1
+    echo "Ninguna app detectada en este equipo: instalo en las dos."
+    echo "Usa --mcode o --zcode para instalar solo en una."
+    echo
   fi
 fi
 
