@@ -7,13 +7,68 @@ comandos, 72 agentes y 27 hooks— convertido al formato que entienden
 No hay que activar nada. El agente carga la skill que necesita cuando la
 necesita.
 
+## Qué necesitas antes
+
+- **MiniMax Code** (<https://agent.minimax.io>) o **ZCode** (<https://zcode.z.ai>).
+  Con al menos una de las dos instalada.
+- **Node.js**: lo necesitan los hooks. Las dos apps ya lo traen consigo, así
+  que normalmente no hay que hacer nada.
+- **git** y **python3**: solo para clonar y para instalar.
+
+No hace falta clonar ECC ni tener Node aparte.
+
+## Instalar
+
 ```bash
-git clone https://github.com/tahelromero/ecc-mcode.git
+git clone https://github.com/inverinngenio/ecc-mcode.git
 cd ecc-mcode
 ./install.sh
 ```
 
-Reinicia la aplicación y ya está.
+El instalador detecta qué apps tienes e instala solo en esas. Si no encuentra
+ninguna, instala en las dos (una app que instales después recogerá el
+catálogo sin trabajo extra).
+
+```bash
+./install.sh --mcode     # solo MiniMax Code
+./install.sh --zcode     # solo ZCode
+./install.sh --dry-run   # ver qué haría sin tocar nada
+```
+
+## Reiniciar y comprobar
+
+Reinicia la aplicación para que recoja el catálogo. Para saber si todo está
+en su sitio:
+
+```bash
+python3 tools/doctor.py
+```
+
+Debe salir `0 errores, 0 avisos`. Si algo no cuadra, el doctor dice qué y
+dónde.
+
+## El primer día
+
+- **Habla normal.** Pide lo que necesites y el agente carga la skill
+  correspondiente. No hay que escribir el nombre de la skill ni activarla.
+- **En ZCode**, los 99 comandos de ECC están en el menú `/` con su nombre
+  original.
+- **Los hooks se ejecutan solos.** El más visible es la *Fact-Forcing Gate*:
+  antes de editar un fichero, te pide presentar unos hechos (qué otras partes
+  lo referencian, qué corrige el cambio, tu instrucción literal). Es el
+  comportamiento de ECC, no un fallo. Se desactiva en Settings → Hooks.
+- **Si una tarea necesita un servidor MCP** (Context7, por ejemplo), el
+  agente te lo pide en ese momento, con el nombre, el transporte, el endpoint
+  y qué desbloquea. La credencial la introduces tú.
+
+## Desinstalar
+
+```bash
+./uninstall.sh
+```
+
+Deja las apps como estaban: borra las skills, los comandos, los agentes y los
+hooks de este catálogo, y no toca nada más.
 
 ---
 
@@ -77,18 +132,26 @@ Instalar todo es lo recomendado, pero se puede reducir:
 
 ```bash
 python3 tools/classify_profiles.py          # reparte las skills en perfiles
-./tools/apply_profiles.sh core              # solo el nucleo (208 skills)
+./tools/apply_profiles.sh core              # solo el nucleo (209 skills)
 ./tools/apply_profiles.sh stack laravel    # nucleo + un stack
 ./tools/apply_profiles.sh all              # volver a instalar todo
 ```
 
 Los perfiles son YAML editable en [`profiles/`](profiles/), no una heurística
-opaca. La operación es reversible.
+opaca. La operación es reversible: `apply_profiles.sh` solo mueve directorios
+entre `~/.minimax/skills` y `~/.minimax/skills-library`, nunca borra.
 
 El coste en contexto se recorta por longitud, no por alcance: las descripciones
-se comprimen a 180 caracteres conservando el disparador. El resultado medido
-es de ~20 000 tokens de catálogo, y el runtime aplica además su propio
-presupuesto.
+se comprimen a 180 caracteres conservando el disparador. Medido:
+
+| | skills | tokens de catálogo por turno |
+| --- | --- | --- |
+| Todo | 428 | ~21 000 |
+| Solo `core` | 209 | ~10 000 |
+| `core` + un stack | 209 + stack | ~10 000 + stack |
+
+El runtime aplica además su propio presupuesto, así que la cifra real inyectada
+es menor que la de esta tabla.
 
 ## Para quien quiera regenerarlo desde upstream
 

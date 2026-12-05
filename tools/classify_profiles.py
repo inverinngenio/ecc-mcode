@@ -109,7 +109,15 @@ def _tokens(name: str) -> list[str]:
     return [t for t in name.split("-") if t]
 
 
+# Skills del propio port que deben verse SIEMPRE, en cualquier perfil.
+# `mcp-on-demand` es la politica de pedir los servidores MCP al usuario: si
+# quedara en la biblioteca, el agente dejaria de aplicarla en silencio.
+ALWAYS_CORE = {"mcp-on-demand"}
+
+
 def classify(name: str) -> str:
+    if name in ALWAYS_CORE:
+        return "core"
     if name in LIBRARY_EXACT:
         return "library"
     toks = set(_tokens(name))
