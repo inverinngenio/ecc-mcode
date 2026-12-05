@@ -1,10 +1,14 @@
 # NOTICE
 
-Este repositorio es un **port** de [ECC](https://github.com/affaan-m/ECC)
-(`ecc-universal`, v2.2.3) para MiniMax Code y ZCode. No es un proyecto
-independiente del que contenga trabajo original sobre ECC: la mayor parte de
-lo que se distribuye aqui son las skills, comandos, agentes y hooks de ECC,
-convertidos al formato que entienden esas dos aplicaciones.
+Este repositorio es un **fork de [ECC](https://github.com/affaan-m/ECC)**
+(`ecc-universal`, v2.2.3), adaptado a **MiniMax Code** y **ZCode**. La mayor
+parte de lo que se distribuye aqui son las skills, comandos, agentes y hooks de
+ECC, convertidos al formato que entienden esas dos aplicaciones.
+
+Lo que este fork añade es la **superficie de instalación**: dónde vive cada
+cosa, cómo se llaman las herramientas, cómo se declaran los agentes y los
+hooks, y cómo se comprueba que todo quedó bien. El contenido de las skills se
+mantiene fiel al original.
 
 ## Origen
 
@@ -16,7 +20,7 @@ convertidos al formato que entienden esas dos aplicaciones.
 | `catalog/mcode/hooks.json` | ECC `hooks/hooks.json` | MIT |
 | `catalog/zcode/` | ECC `skills/`, `commands/`, `agents/`, `hooks/` | MIT |
 | `vendor/ecc-runtime/` | ECC `scripts/hooks/` + `scripts/lib/` | MIT |
-| `tools/`, `install.sh`, `uninstall.sh`, `profiles/`, `hooks/`, `port-skills/` | Trabajo original de este port | MIT |
+| `tools/`, `install.sh`, `desinstalar.sh`, `profiles/`, `hooks/`, `port-skills/` | Trabajo original de este fork | MIT |
 
 ECC es MIT: <https://github.com/affaan-m/ECC/blob/main/LICENSE>
 Copyright (c) 2026 Affaan Mustafa.

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# uninstall.sh — quita lo que este repo instalo.
+# desinstalar.sh — quita lo que este repo instalo.
 #
-#   ./uninstall.sh              # MiniMax Code y ZCode
-#   ./uninstall.sh --mcode
-#   ./uninstall.sh --zcode
-#   ./uninstall.sh --dry-run
+#   ./desinstalar.sh              # MiniMax Code y ZCode
+#   ./desinstalar.sh --mcode
+#   ./desinstalar.sh --zcode
+#   ./desinstalar.sh --dry-run
 #
 # Que quita:
 #

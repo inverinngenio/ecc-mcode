@@ -1,19 +1,27 @@
-# ecc-port
+# Documentación técnica del port
 
-Puente entre el catálogo de [ECC](https://github.com/affaan-m/ECC) (Affaan Mustafa, MIT)
-y **MiniMax Code** y **ZCode**. Este repo no contiene skills: contiene el **conversor**
-que las produce de forma reproducible, más la documentación del mapeo.
+Este es el fork de [ECC](https://github.com/affaan-m/ECC) (Affaan Mustafa, MIT)
+orientado a **MiniMax Code** y **ZCode**. El repositorio contiene el catálogo
+convertido (en `catalog/`, que es lo que se instala), las herramientas que lo
+generan (`tools/`) y esta documentación del mapeo.
 
 ```text
 ECC (upstream, MIT)  ──convert_skills.py──▶  dist/mcode/skills/  ──install.sh────▶  MiniMax Code
 ECC (upstream, MIT)  ──convert_zcode_*.py─▶  dist/zcode/         ──install_zcode.sh▶  ZCode
 ```
 
-## Por qué un conversor y no un fork
+## Por qué el catálogo se regenera en vez de mantenerse a mano
 
-ECC se actualiza con frecuencia (v2.2.3 al momento de escribir esto). Un fork
-obligaría a reconciliar manualmente cada cambio upstream. Con un conversor, subir
-de versión es `git pull` en ECC + `build.sh`, y el diff queda auditable.
+ECC se actualiza con frecuencia (v2.2.3 al momento de escribir esto). Editar
+el catálogo a mano obligaría a reconciliar cada cambio upstream skill por
+skill. Con el conversor, subir de versión es `git pull` en ECC + `build.sh`, y
+el diff queda auditable: si upstream cambia una skill, se ve exactamente qué
+se traduce de ese cambio.
+
+Lo que este fork modifica de verdad es la **superficie de instalación** —dónde
+vive cada cosa, cómo se llaman las herramientas, cómo se declaran los agentes
+y los hooks—, no el contenido de las skills. Por eso el catálogo se puede
+regenerar sin perder nada propio.
 
 ## Uso
 

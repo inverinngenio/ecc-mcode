@@ -1,11 +1,45 @@
 # ECC para MiniMax Code y ZCode
 
-Catálogo completo de [ECC](https://github.com/affaan-m/ECC) —328 skills, 99
-comandos, 72 agentes y 27 hooks— convertido al formato que entienden
-**MiniMax Code** y **ZCode**, listo para instalar con un comando.
+**Fork de [ECC](https://github.com/affaan-m/ECC) orientado a MiniMax Code y
+ZCode.** Trae el catálogo completo de ECC —328 skills, 99 comandos, 72 agentes
+y 27 hooks— convertido al formato que entienden esas dos aplicaciones.
 
 No hay que activar nada. El agente carga la skill que necesita cuando la
 necesita.
+
+> Es un fork *de distribución*: el contenido viene de ECC (MIT, © 2026 Affaan
+> Mustafa) y se regenera desde upstream, de modo que se actualiza con un
+> `git pull` y el cambio queda auditable. Lo que se adapta es la **superficie
+> de instalación** —dónde vive cada cosa, cómo se llaman las herramientas, cómo
+> se declaran los agentes y los hooks—, no el contenido de las skills. El
+> desglose exacto de qué es de ECC y qué es de este repo está en
+> [`NOTICE.md`](NOTICE.md).
+
+## Instalar pegando un bloque en MiniMax Code
+
+La forma más rápida: **copia este bloque en el chat de MiniMax Code y
+envíalo**. El agente clona, instala y comprueba por ti.
+
+```text
+Instala el catálogo de ECC para MiniMax Code y ZCode.
+
+1. Clona https://github.com/inverinngenio/ecc-mcode.git en ~/ecc-mcode.
+   Si el directorio ya existe, entra y ejecuta `git pull` en lugar de clonar.
+2. Ejecuta ~/ecc-mcode/install.sh. Detecta MiniMax Code y ZCode e instala en
+   las que encuentre; si no encuentra ninguna, instala en las dos.
+3. Ejecuta `python3 ~/ecc-mcode/tools/doctor.py` y comprueba que dice
+   "0 errores, 0 avisos". Si reporta algún error, arréglalo y vuelve a
+   comprobarlo.
+4. Al terminar, dime cuántas skills, comandos, agentes y hooks se han
+   instalado en cada aplicación y avísame de que tengo que reiniciar la
+   aplicación para que recoja el catálogo.
+
+No borres nada fuera de lo que instala ese script, y no reinicies las
+aplicaciones por tu cuenta.
+```
+
+Más detalle, troubleshooting y actualización en
+[`INSTALAR-EN-MCODE.md`](INSTALAR-EN-MCODE.md).
 
 ## Qué necesitas antes
 
@@ -17,7 +51,7 @@ necesita.
 
 No hace falta clonar ECC ni tener Node aparte.
 
-## Instalar
+## Instalar desde la terminal
 
 ```bash
 git clone https://github.com/inverinngenio/ecc-mcode.git
@@ -64,7 +98,7 @@ dónde.
 ## Desinstalar
 
 ```bash
-./uninstall.sh
+./desinstalar.sh
 ```
 
 Deja las apps como estaban: borra las skills, los comandos, los agentes y los
@@ -180,13 +214,15 @@ Para regenerar solo el catálogo, sin instalar:
 ./tools/build.sh
 ```
 
-## Documentación técnica
+## Documentación
 
+- [`INSTALAR-EN-MCODE.md`](INSTALAR-EN-MCODE.md) — el bloque para pegar en
+  MiniMax Code, qué esperar, troubleshooting y cómo actualizar.
 - [`docs/port-tecnico.md`](docs/port-tecnico.md) — el mapeo completo: qué se
   traduce y cómo, los números medidos, el shim de hooks, el presupuesto por
   evento, las diferencias entre MCode y ZCode y qué queda fuera del port.
 - [`NOTICE.md`](NOTICE.md) — qué parte de cada fichero viene de ECC y qué es
-  trabajo de este port.
+  trabajo de este fork.
 
 ## Licencia
 

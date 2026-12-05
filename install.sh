@@ -67,7 +67,7 @@ fi
 
 if [ ! -d "$CATALOG/mcode" ] && [ ! -d "$CATALOG/zcode" ]; then
   echo "ERROR: no existe $CATALOG. Este repositorio no trae el catalogo;" >&2
-  echo "  generalo con: ./tools/build.sh   (necesita el checkout de ECC)" >&2
+  echo "  generalo con: <este repo>/tools/build.sh   (necesita el checkout de ECC)" >&2
   exit 2
 fi
 
@@ -88,24 +88,24 @@ fi
 # ── MiniMax Code ─────────────────────────────────────────────────────────────
 if [ "$DO_MCODE" = "1" ] && [ -d "$CATALOG/mcode" ]; then
   echo "── MiniMax Code ──"
-  ECC_PORT_DIST="$CATALOG" ./tools/install.sh "$MCODE_DIR/skills" install >/dev/null
+  ECC_PORT_DIST="$CATALOG" "$HERE/tools/install.sh" "$MCODE_DIR/skills" install >/dev/null
   echo "  skills   : $(find "$MCODE_DIR/skills" -maxdepth 1 -mindepth 1 -type d | wc -l | tr -d ' ')"
 
-  python3 tools/install_mcode_agents.py --agents "$MCODE_DIR/agents" --dist "$CATALOG/mcode"
-  python3 tools/install_mcode_hooks.py  --data-dir "$MCODE_DIR" --dist "$CATALOG/mcode"
+  python3 "$HERE/tools/install_mcode_agents.py" --agents "$MCODE_DIR/agents" --dist "$CATALOG/mcode"
+  python3 "$HERE/tools/install_mcode_hooks.py"  --data-dir "$MCODE_DIR" --dist "$CATALOG/mcode"
 
   if [ "$COMPRESS" = "1" ]; then
-    python3 tools/compress_descriptions.py --skills "$MCODE_DIR/skills" --max-chars 180 | head -6
+    python3 "$HERE/tools/compress_descriptions.py" --skills "$MCODE_DIR/skills" --max-chars 180 | head -6 || true
   fi
-  python3 tools/apply_mcp_policy.py --skills "$MCODE_DIR/skills" --agents "$MCODE_DIR/agents"
+  python3 "$HERE/tools/apply_mcp_policy.py" --skills "$MCODE_DIR/skills" --agents "$MCODE_DIR/agents"
   echo
 fi
 
 # ── ZCode ────────────────────────────────────────────────────────────────────
 if [ "$DO_ZCODE" = "1" ] && [ -d "$CATALOG/zcode" ]; then
   echo "── ZCode ──"
-  ECC_PORT_DIST="$CATALOG" ./tools/install_zcode.sh "$ZCODE_DIR" install
-  python3 tools/apply_mcp_policy.py --skills "$ZCODE_DIR/skills" --agents "$ZCODE_DIR/agents"
+  ECC_PORT_DIST="$CATALOG" "$HERE/tools/install_zcode.sh" "$ZCODE_DIR" install
+  python3 "$HERE/tools/apply_mcp_policy.py" --skills "$ZCODE_DIR/skills" --agents "$ZCODE_DIR/agents"
   echo
 fi
 
@@ -115,7 +115,7 @@ fi
 DOCTOR_ARGS=()
 [ "$DO_MCODE" = "1" ] && DOCTOR_ARGS+=(--mcode "$MCODE_DIR")
 [ "$DO_ZCODE" = "1" ] && DOCTOR_ARGS+=(--zcode "$ZCODE_DIR")
-python3 tools/doctor.py "${DOCTOR_ARGS[@]}" || true
+python3 "$HERE/tools/doctor.py" "${DOCTOR_ARGS[@]}" || true
 
 cat <<'EOF'
 
@@ -129,5 +129,5 @@ necesite cuando la necesita.
 
 Comprobacion en cualquier momento:
 
-  python3 tools/doctor.py
+  python3 <este repo>/tools/doctor.py
 EOF
